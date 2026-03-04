@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>จดหมายถึงเธอ 💌</title>
+
+<style>
+
+body{
+margin:0;
+font-family:"Segoe UI",sans-serif;
+background:linear-gradient(180deg,#ffd1dc,#ff9bb3,#ff6f91);
+text-align:center;
+color:white;
+overflow-x:hidden;
+}
+
+/* หน้าเริ่ม */
+
+.startPage{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(180deg,#ffb6c1,#ff7aa2);
+z-index:10;
+}
+
+.startBtn{
+margin-top:25px;
+padding:16px 35px;
+border:none;
+border-radius:30px;
+background:#ff2f66;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+/* หัวใจลอย */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:18px;
+animation:floatUp linear infinite;
+opacity:0.7;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:0}
+50%{opacity:1}
+100%{transform:translateY(-120vh);opacity:0}
+}
+
+.main{
+display:none;
+}
+
+.envelope-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+padding:30px;
+}
+
+.envelope{
+width:150px;
+height:100px;
+background:#ff8fab;
+border-radius:12px;
+position:relative;
+cursor:pointer;
+box-shadow:0 15px 30px rgba(0,0,0,0.25);
+display:flex;
+align-items:flex-end;
+justify-content:center;
+padding-bottom:10px;
+}
+
+.envelope.locked{
+opacity:0.4;
+cursor:not-allowed;
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:-50px;
+left:0;
+border-left:75px solid transparent;
+border-right:75px solid transparent;
+border-bottom:50px solid #ff6f91;
+}
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+color:#444;
+padding:20px;
+border-radius:18px;
+max-width:340px;
+width:90%;
+}
+
+.popup img{
+width:100%;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+.close{
+padding:8px 22px;
+border:none;
+background:#ff4b7d;
+color:white;
+border-radius:20px;
+cursor:pointer;
+}
+
+.love-btn{
+margin:40px 0;
+padding:20px 40px;
+font-size:18px;
+border:none;
+border-radius:35px;
+background:#ff2f66;
+color:white;
+cursor:pointer;
+}
+
+/* มือถือ */
+
+@media(max-width:600px){
+
+.envelope-container{
+flex-direction:column;
+align-items:center;
+}
+
+.envelope{
+width:80%;
+max-width:260px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="startPage" id="startPage">
+
+<h1>💗 ก่อนจะเปิดจดหมาย</h1>
+<p>เรามีเพลงอยากให้เธอฟังก่อน</p>
+
+<button class="startBtn" onclick="startMusic()">
+🎵 เปิดเพลง
+</button>
+
+</div>
+
+
+<div class="main" id="main">
+
+<h1>💌 จดหมายความทรงจำของเรา</h1>
+<p>เราจะค่อย ๆ เปิดความทรงจำไปด้วยกันนะ</p>
+
+<audio id="song" loop>
+<source src="Crescendo Official MV.mp3" type="audio/mp3">
+</audio>
+
+<div class="envelope-container">
+
+<div class="envelope" onclick="openPopup(0)" id="e0"><span>💌 คิดดีๆก่อนเปิด</span></div>
+
+<div class="envelope locked" onclick="openPopup(1)" id="e1"><span>💌 อยากเปิดอีกหรอ</span></div>
+
+<div class="envelope locked" onclick="openPopup(2)" id="e2"><span>💌 ยังจะเปิดอีก</span></div>
+
+<div class="envelope locked" onclick="openPopup(3)" id="e3"><span>💌 เปิดอีกแล้ว</span></div>
+
+<div class="envelope locked" onclick="openPopup(4)" id="e4"><span>💌 ขยันกดจริง</span></div>
+
+<div class="envelope locked" onclick="openPopup(5)" id="e5"><span>💌 สุดท้ายแล้วนะ</span></div>
+
+</div>
+
+<button class="love-btn" onclick="love()">
+กดปุ่ม ❤️
+<br>
+กลับมาเป็นเหมือนเดิมได้ไหม
+</button>
+
+</div>
+
+
+<!-- popup จดหมาย -->
+<div class="popup" id="popup">
+<div class="popup-content">
+
+<img id="popup-img">
+<p id="popup-text"></p>
+
+<button class="close" onclick="closePopup()">ปิด</button>
+
+</div>
+</div>
+
+
+<!-- popup สุดท้าย -->
+<div class="popup" id="lovePopup">
+<div class="popup-content">
+
+<img src="love.jfif">
+
+<p>
+รักเธอนะไอ้อ้วน ❤️<br><br>
+ยังรักเธอเหมือนเดิม<br>
+กลับมาเป็นเหมือนเดิมแล้วนะ<br><br>
+เราไม่รู้จะง้อเธอยังไงเลย<br>
+เธอร้องไม่รู้ตั้งกี่ครั้ง<br><br>
+ต่อไปขอให้เราไปเที่ยวกันบ่อย ๆ นะ
+</p>
+
+<button class="close" onclick="closeLove()">ปิด</button>
+
+</div>
+</div>
+
+
+<script>
+
+let unlocked = 0;
+
+const memories = [
+
+{img:"img1.jfif",text:"วันนี้เธอมาบ้านเรา ฝนตกหนักมาก แต่เรายังไปเที่ยวกัน"},
+{img:"img2.jfif",text:"รูปนี้เป็นรูปที่เรางอนเธอ แต่เธอก็มาง้อเรา"},
+{img:"img3.jfif",text:"รูปนี้สวยมาก เธอทำปากตะ น่ารัก"},
+{img:"img4.jfif",text:"ขนอมครั้งที่สอง มีความสุขมาก"},
+{img:"img5.jfif",text:"หาดนี้เราหามุมถ่ายรูปกันตั้งนาน"},
+{img:"img6.jfif",text:"รูปบนสะพาน เรามีความสุขที่เห็นเธอยิ้ม"}
+
+];
+
+function startMusic(){
+
+document.getElementById("song").play();
+
+document.getElementById("startPage").style.display="none";
+document.getElementById("main").style.display="block";
+
+}
+
+function openPopup(i){
+
+if(i>unlocked) return;
+
+document.getElementById("popup").style.display="flex";
+
+document.getElementById("popup-img").src = memories[i].img;
+document.getElementById("popup-text").innerText = memories[i].text;
+
+}
+
+function closePopup(){
+
+document.getElementById("popup").style.display="none";
+
+if(unlocked<5){
+unlocked++;
+document.getElementById("e"+unlocked).classList.remove("locked");
+}
+
+}
+
+function love(){
+
+document.getElementById("lovePopup").style.display="flex";
+
+}
+
+function closeLove(){
+
+document.getElementById("lovePopup").style.display="none";
+
+}
+
+/* หัวใจลอย */
+
+function hearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="💗";
+
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=(Math.random()*6+6)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},8000);
+
+},500);
+
+}
+
+hearts();
+
+</script>
+
+</body>
+</html>
